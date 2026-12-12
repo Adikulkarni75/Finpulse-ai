@@ -1,16 +1,17 @@
 import psycopg
 from fastapi import FastAPI
 
-from app.api.routes import feedback
+from app.api.routes import analytics, feedback
 from app.core.config import settings
 
 app = FastAPI(
     title="FinPulse AI",
-    version="0.2.0",
+    version="0.3.0",
     description="AI-powered fintech ORM platform (demo project, fictional data only).",
 )
 
 app.include_router(feedback.router)
+app.include_router(analytics.router)
 
 
 @app.get("/health")
