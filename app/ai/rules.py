@@ -6,22 +6,22 @@ These are PREDICTIONS, not verified facts about the customer or transaction.
 import re
 from dataclasses import dataclass, field
 
-MODEL_VERSION = "rules-v1"
+MODEL_VERSION = "rules-v2"
 
 # Ordered: the FIRST matching category wins, so specific rules come first.
 CATEGORY_RULES = [
-    ("Duplicate Debit", ["charged twice", "deducted two times", "two identical deductions",
-                         "duplicate debit", "deducted twice", "toll was deducted twice"]),
     ("FASTag Recharge Issue", ["fastag"]),
+    ("Duplicate Debit", ["charged twice", "deducted two times", "two identical deductions",
+                         "duplicate debit", "deducted twice"]),
     ("Merchant Settlement Issue", ["settlement", "payment confirmation"]),
     ("Card Declined", ["card"]),
     ("Wallet Balance Issue", ["wallet"]),
+    ("General Enquiry", ["how do i", "what is", "can someone explain"]),
+    ("Positive Feedback", ["great", "happy", "smooth", "well", "easy to use", "thank", "instant"]),
     ("Refund Delay", ["refund"]),
     ("Pending Transaction", ["pending"]),
     ("Failed Payment", ["failed", "deducted", "debited", "transaction failed"]),
     ("App or Technical Issue", ["crash", "slow", "log in", "blank screen", "app keeps"]),
-    ("Positive Feedback", ["great", "happy", "smooth", "well", "easy to use", "thank", "instant"]),
-    ("General Enquiry", ["how do i", "what is", "can someone explain", "how long"]),
 ]
 
 CATEGORY_TO_PRODUCT = {

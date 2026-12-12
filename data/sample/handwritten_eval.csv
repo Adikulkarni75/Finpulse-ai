@@ -1,0 +1,34 @@
+message,true_category
+"Paid 2400 to a shop, app said transaction unsuccessful but bank SMS shows money cut.",Failed Payment
+"payment didn't go through but I got a debit alert",Failed Payment
+"Money left my account yet the order shows payment failure.",Failed Payment
+"Transfer has been processing for two days, status still shows in progress.",Pending Transaction
+"My payment is on hold since yesterday evening, no confirmation either way.",Pending Transaction
+"Status says pending, been like that since Monday.",Pending Transaction
+"Got two debit messages of the same amount for one purchase.",Duplicate Debit
+"Why was I billed double for a single order?",Duplicate Debit
+"Amount was cut twice for the same bill payment.",Duplicate Debit
+"Returned the shoes 10 days back, money hasn't come back to me.",Refund Delay
+"Still waiting on my refund from the cancelled flight.",Refund Delay
+"Refund was promised in 5 days, it's day 12.",Refund Delay
+"I topped up my wallet with 500 but it shows only 300.",Wallet Balance Issue
+"Wallet shows zero after I added money this morning.",Wallet Balance Issue
+"Recharged my FASTag yesterday and the barrier still did not open.",FASTag Recharge Issue
+"Toll charged me twice at the same plaza, FASTag.",FASTag Recharge Issue
+"FASTag balance not updated after recharge.",FASTag Recharge Issue
+"My debit card gets rejected whenever I try to pay online.",Card Declined
+"Credit card payment was declined even though my limit is fine.",Card Declined
+"My shop's settlement for the weekend hasn't been credited.",Merchant Settlement Issue
+"Customers paid via QR but I can't see these payments in my dashboard.",Merchant Settlement Issue
+"App freezes on the home screen after the update.",App or Technical Issue
+"Unable to open the app, keeps closing by itself.",App or Technical Issue
+"Login page just keeps loading forever.",App or Technical Issue
+"Excellent service, money reached in seconds.",Positive Feedback
+"Love the new design, everything feels quick.",Positive Feedback
+"Support resolved my issue very fast, appreciate it.",Positive Feedback
+"No complaints so far, works well.",Positive Feedback
+"Where can I change my registered email address?",General Enquiry
+"Is there a monthly limit on wallet top-ups?",General Enquiry
+"Could you tell me how to download my statement?",General Enquiry
+"This is unacceptable.",Other
+"Need help.",Other
