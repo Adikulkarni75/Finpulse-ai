@@ -1,6 +1,8 @@
 """Generate ~1,500 fictional feedback records (fixed seed = reproducible).
 
 All data is synthetic. Transaction references are fake and marked as demo.
+The true_category column is the label the template was written for. It is
+used ONLY to evaluate classifiers, never as an input to them.
 """
 import csv
 import random
@@ -12,6 +14,21 @@ N_RECORDS = 1500
 OUT_FILE = Path("data/sample/demo_feedback.csv")
 
 random.seed(SEED)
+
+TRUE_CATEGORY = {
+    "failed_payment": "Failed Payment",
+    "pending_txn": "Pending Transaction",
+    "duplicate_debit": "Duplicate Debit",
+    "refund_delay": "Refund Delay",
+    "wallet_balance": "Wallet Balance Issue",
+    "fastag": "FASTag Recharge Issue",
+    "card_declined": "Card Declined",
+    "merchant_settlement": "Merchant Settlement Issue",
+    "app_issue": "App or Technical Issue",
+    "positive": "Positive Feedback",
+    "enquiry": "General Enquiry",
+    "ambiguous": "Other",
+}
 
 # Each issue: product, category, several different ways of phrasing it
 ISSUES = {
@@ -182,7 +199,7 @@ def main():
     with OUT_FILE.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["feedback_id", "created_at", "customer_message", "product",
-                    "channel", "transaction_ref", "status"])
+                    "channel", "transaction_ref", "status", "true_category"])
         for n, (ts, key, issue) in enumerate(rows, start=1):
             msg = add_variation(random.choice(issue["messages"]))
             has_ref = key in {"failed_payment", "pending_txn", "duplicate_debit"} and random.random() < 0.4
@@ -196,6 +213,7 @@ def main():
                 random.choice(CHANNELS),
                 fake_txn_ref() if has_ref else "",
                 status,
+                TRUE_CATEGORY[key],
             ])
     print(f"Wrote {len(rows)} fictional records to {OUT_FILE}")
 
