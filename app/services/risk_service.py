@@ -44,6 +44,7 @@ def detect(daily: pd.Series, product, category) -> list[dict]:
 
 
 def run_detection(db: Session) -> int:
+    """Detect alerts, save new ones, and return how many were newly created."""
     day = func.date(Feedback.created_at)
     q = (
         select(day, Feedback.product, Classification.category, func.count())
@@ -79,6 +80,7 @@ def run_detection(db: Session) -> int:
             pct_change=a["pct_change"], baseline_days=a["baseline_days"],
             evidence={"sample_records": [{"id": i, "message": m} for i, m in sample]},
         ).on_conflict_do_nothing(constraint="uq_alert_identity")
-        saved += db.execute(stmt).rowcount
+        result = db.execute(stmt)
+        saved += max(result.rowcount, 0)
     db.commit()
     return saved
